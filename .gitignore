@@ -1,0 +1,11 @@
+# Seus livros, capas e marcações: ficam só no computador
+acervo/
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Arquivos do sistema
+Thumbs.db
+desktop.ini
+.DS_Store

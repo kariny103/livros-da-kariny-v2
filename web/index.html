@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livros da Kariny</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+
+<!-- ============ BIBLIOTECA ============ -->
+<div id="library">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5.5c2.6-1 6-1 10 1 4-2 7.4-2 10-1V19c-2.6-1-6-1-10 1-4-2-7.4-2-10-1zM12 6.5V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.4 2.8 2.8L16.2 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-9.7-9.6C1 7.4 3.3 4 6.8 4c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.5 0 5.8 3.4 4.5 6.9C20 15.6 12 20.5 12 20.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="13" r="8.5"/><circle cx="11" cy="13" r="5"/><circle cx="11" cy="13" r="1.6" fill="currentColor"/><path d="m11 13 9-9M17 3.5h3.5V7" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.8 18.2 18.2 5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-spark" viewBox="-10 -10 20 20"><path d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" fill="currentColor"/></symbol>
+</svg>
+  <header class="masthead">
+    <div class="mast-top">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 56" aria-hidden="true">
+  <defs><linearGradient id="mbPage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eadcff"/></linearGradient></defs>
+  <path d="M5 20v30q14-5 27 2 13-7 27-2V20q-14-5-27 2-13-7-27-2z" fill="#e58fc4"/>
+  <path d="M8 18q12-5 23 2v28q-11-6-23-2z" fill="url(#mbPage)"/><path d="M33 20q11-7 23-2v28q-12-4-23 2z" fill="url(#mbPage)"/>
+  <path d="M12 25q8-3 15 1M12 31q8-3 15 1M12 37q8-3 15 1M37 26q7-4 15-1M37 32q7-4 15-1M37 38q7-4 15-1" fill="none" stroke="#b993e8" stroke-width="1.6" stroke-linecap="round"/>
+  <g fill="#ffd27a"><path d="M22 2q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6z"/><path d="M38 0q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4z"/><path d="M48 8q0 3 3 3-3 0-3 3 0-3-3-3 3 0 3-3z"/></g>
+</svg>
+        <h1>Livros da <em>Kariny</em></h1>
+        <span class="tagline">Leia, registre, descubra…</span>
+      </div>
+      <div class="mast-actions">
+        <svg class="mast-bookicon" aria-hidden="true"><use href="#i-book"/></svg>
+        <button id="btnAdd" class="primary"><svg class="ic"><use href="#i-plus"/></svg> Adicionar<span class="wide-only"> Livros</span></button>
+      </div>
+    </div>
+    <div class="mast-body">
+      <div class="mast-controls">
+        <div class="filters-row">
+          <label class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscar por título ou autor…"></label>
+          <select id="sort" title="Ordenar">
+            <option value="recent">Lidos recentemente</option>
+            <option value="added">Adicionados recentemente</option>
+            <option value="title">Título (A–Z)</option>
+            <option value="author">Autor (A–Z)</option>
+          </select>
+        </div>
+        <nav class="tabs" id="tabs">
+          <button data-tab="all" class="active"><svg class="ic"><use href="#i-book"/></svg>Todos <span></span></button>
+          <button data-tab="unread"><svg class="ic"><use href="#i-book"/></svg>Não lidos <span></span></button>
+          <button data-tab="reading"><svg class="ic"><use href="#i-clock"/></svg>Lendo <span></span></button>
+          <button data-tab="read"><svg class="ic"><use href="#i-check"/></svg>Lidos <span></span></button>
+          <button data-tab="abandoned"><svg class="ic"><use href="#i-stop"/></svg>Abandonados <span></span></button>
+        </nav>
+      </div>
+      <svg class="mast-scene" viewBox="0 0 440 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="mbGlow"><stop offset="0" stop-color="#ffd27e" stop-opacity=".8"/><stop offset=".4" stop-color="#ff9f4d" stop-opacity=".28"/><stop offset="1" stop-color="#ff9f4d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mbFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffc15e"/><stop offset="1" stop-color="#ef8530"/></linearGradient>
+    <linearGradient id="mbMug" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e2d0f8"/></linearGradient>
+    <filter id="mbSoft"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <symbol id="mbLeaf" viewBox="-6 -10 12 20"><path d="M0-10C6-5 6 4 0 10C-6 4-6-5 0-10Z"/><path d="M0-8V9" stroke="#3f5a2b" stroke-width=".7" opacity=".5"/></symbol>
+  </defs>
+  <g filter="url(#mbSoft)" opacity=".5"><rect x="4" y="44" width="14" height="48" rx="1.5" fill="#a46fd0"/><rect x="4" y="52" width="14" height="2" fill="#f0c98a" opacity=".55"/><rect x="19" y="45" width="17" height="47" rx="1.5" fill="#3f2a6b"/><rect x="37" y="47" width="12" height="45" rx="1.5" fill="#8a55c2"/><rect x="37" y="55" width="12" height="2" fill="#f0c98a" opacity=".55"/><rect x="50" y="31" width="10" height="61" rx="1.5" fill="#a46fd0" transform="rotate(-8 60 92)"/><rect x="66" y="41" width="10" height="51" rx="1.5" fill="#5e4aa3"/><rect x="77" y="47" width="15" height="45" rx="1.5" fill="#4d3a8f" transform="rotate(-8 92 92)"/><rect x="98" y="39" width="11" height="53" rx="1.5" fill="#a46fd0"/><rect x="98" y="47" width="11" height="2" fill="#f0c98a" opacity=".55"/><rect x="110" y="31" width="13" height="61" rx="1.5" fill="#b47bd6" transform="rotate(-8 123 92)"/><rect x="129" y="37" width="12" height="55" rx="1.5" fill="#8a55c2"/><rect x="129" y="45" width="12" height="2" fill="#f0c98a" opacity=".55"/><rect x="142" y="42" width="9" height="50" rx="1.5" fill="#7d5bb8"/><rect x="142" y="50" width="9" height="2" fill="#f0c98a" opacity=".55"/><rect x="152" y="34" width="14" height="58" rx="1.5" fill="#5e4aa3"/><rect x="152" y="42" width="14" height="2" fill="#f0c98a" opacity=".55"/><rect x="167" y="43" width="12" height="49" rx="1.5" fill="#4d3a8f" transform="rotate(-8 179 92)"/><rect x="185" y="32" width="13" height="60" rx="1.5" fill="#7d5bb8"/><rect x="199" y="46" width="13" height="46" rx="1.5" fill="#8a55c2"/><rect x="199" y="54" width="13" height="2" fill="#f0c98a" opacity=".55"/><rect x="213" y="44" width="14" height="48" rx="1.5" fill="#7d5bb8"/><rect x="228" y="31" width="10" height="61" rx="1.5" fill="#5e4aa3"/><rect x="239" y="37" width="14" height="55" rx="1.5" fill="#5e4aa3"/><rect x="254" y="46" width="10" height="46" rx="1.5" fill="#c98bc4"/><rect x="265" y="39" width="9" height="53" rx="1.5" fill="#5e4aa3"/><rect x="275" y="36" width="13" height="56" rx="1.5" fill="#3f2a6b" transform="rotate(-8 288 92)"/><rect x="294" y="37" width="16" height="55" rx="1.5" fill="#b47bd6"/><rect x="294" y="45" width="16" height="2" fill="#f0c98a" opacity=".55"/><rect x="311" y="39" width="12" height="53" rx="1.5" fill="#b47bd6"/><rect x="311" y="47" width="12" height="2" fill="#f0c98a" opacity=".55"/><rect x="324" y="46" width="16" height="46" rx="1.5" fill="#b47bd6"/><rect x="341" y="35" width="11" height="57" rx="1.5" fill="#d7a6dd"/><rect x="341" y="43" width="11" height="2" fill="#f0c98a" opacity=".55"/><rect x="353" y="36" width="14" height="56" rx="1.5" fill="#4d3a8f"/><rect x="353" y="44" width="14" height="2" fill="#f0c98a" opacity=".55"/><rect x="368" y="41" width="12" height="51" rx="1.5" fill="#6b3fa0"/><rect x="381" y="39" width="13" height="53" rx="1.5" fill="#6b3fa0"/><rect x="395" y="44" width="14" height="48" rx="1.5" fill="#d7a6dd"/><rect x="410" y="34" width="9" height="58" rx="1.5" fill="#d7a6dd"/><rect x="410" y="42" width="9" height="2" fill="#f0c98a" opacity=".55"/><rect x="420" y="33" width="10" height="59" rx="1.5" fill="#a46fd0" transform="rotate(-8 430 92)"/><rect x="0" y="92" width="440" height="7" fill="#4b2672"/><rect x="10" y="122" width="10" height="50" rx="1.5" fill="#7d5bb8"/><rect x="10" y="130" width="10" height="2" fill="#f0c98a" opacity=".55"/><rect x="21" y="125" width="9" height="47" rx="1.5" fill="#6b3fa0"/><rect x="31" y="128" width="14" height="44" rx="1.5" fill="#8a55c2"/><rect x="46" y="120" width="11" height="52" rx="1.5" fill="#3f2a6b"/><rect x="46" y="128" width="11" height="2" fill="#f0c98a" opacity=".55"/><rect x="58" y="113" width="10" height="59" rx="1.5" fill="#7d5bb8"/><rect x="58" y="121" width="10" height="2" fill="#f0c98a" opacity=".55"/><rect x="69" y="125" width="11" height="47" rx="1.5" fill="#3f2a6b"/><rect x="69" y="133" width="11" height="2" fill="#f0c98a" opacity=".55"/><rect x="81" y="112" width="11" height="60" rx="1.5" fill="#6b3fa0"/><rect x="93" y="124" width="14" height="48" rx="1.5" fill="#d7a6dd"/><rect x="108" y="126" width="13" height="46" rx="1.5" fill="#c98bc4"/><rect x="122" y="121" width="14" height="51" rx="1.5" fill="#d7a6dd"/><rect x="137" y="122" width="12" height="50" rx="1.5" fill="#4d3a8f"/><rect x="150" y="122" width="12" height="50" rx="1.5" fill="#d7a6dd"/><rect x="163" y="120" width="9" height="52" rx="1.5" fill="#7d5bb8"/><rect x="173" y="114" width="14" height="58" rx="1.5" fill="#3f2a6b"/><rect x="173" y="122" width="14" height="2" fill="#f0c98a" opacity=".55"/><rect x="188" y="125" width="12" height="47" rx="1.5" fill="#4d3a8f"/><rect x="188" y="133" width="12" height="2" fill="#f0c98a" opacity=".55"/><rect x="201" y="128" width="16" height="44" rx="1.5" fill="#7d5bb8"/><rect x="201" y="136" width="16" height="2" fill="#f0c98a" opacity=".55"/><rect x="218" y="125" width="10" height="47" rx="1.5" fill="#a46fd0"/><rect x="229" y="123" width="16" height="49" rx="1.5" fill="#a46fd0"/><rect x="229" y="131" width="16" height="2" fill="#f0c98a" opacity=".55"/><rect x="246" y="114" width="15" height="58" rx="1.5" fill="#a46fd0"/><rect x="246" y="122" width="15" height="2" fill="#f0c98a" opacity=".55"/><rect x="262" y="123" width="11" height="49" rx="1.5" fill="#b47bd6" transform="rotate(-8 273 172)"/><rect x="279" y="124" width="16" height="48" rx="1.5" fill="#5e4aa3"/><rect x="296" y="124" width="14" height="48" rx="1.5" fill="#d7a6dd"/><rect x="296" y="132" width="14" height="2" fill="#f0c98a" opacity=".55"/><rect x="0" y="172" width="440" height="7" fill="#4b2672"/></g>
+  <circle cx="366" cy="132" r="120" fill="url(#mbGlow)"/>
+  <rect x="0" y="198" width="440" height="32" fill="#3a1a56"/><rect x="0" y="198" width="440" height="4" fill="#6a3a92"/>
+  <ellipse cx="180" cy="200" rx="95" ry="5" fill="#000" opacity=".25"/>
+  <rect x="92" y="176" width="156" height="22" rx="3" fill="#43358a"/><rect x="239" y="179" width="7" height="16" rx="1" fill="#f7efe2"/><path d="M240 185.0h5M240 189.0h5" stroke="#d9cbb5" stroke-width=".8"/><rect x="106" y="176" width="3" height="22" fill="#f3c97a" opacity=".85"/><rect x="113" y="176" width="1.6" height="22" fill="#f3c97a" opacity=".7"/><rect x="92" y="176" width="147" height="3" fill="#fff" opacity=".18"/>
+  <rect x="104" y="155" width="138" height="21" rx="3" fill="#9a5cc4"/><rect x="233" y="158" width="7" height="15" rx="1" fill="#f7efe2"/><path d="M234 163.5h5M234 167.5h5" stroke="#d9cbb5" stroke-width=".8"/><rect x="118" y="155" width="3" height="21" fill="#f3c97a" opacity=".85"/><rect x="125" y="155" width="1.6" height="21" fill="#f3c97a" opacity=".7"/><rect x="104" y="155" width="129" height="3" fill="#fff" opacity=".18"/>
+  <rect x="98" y="135" width="146" height="20" rx="3" fill="#5f45a8"/><rect x="235" y="138" width="7" height="14" rx="1" fill="#f7efe2"/><path d="M236 143.0h5M236 147.0h5" stroke="#d9cbb5" stroke-width=".8"/><rect x="112" y="135" width="3" height="20" fill="#f3c97a" opacity=".85"/><rect x="119" y="135" width="1.6" height="20" fill="#f3c97a" opacity=".7"/><rect x="98" y="135" width="137" height="3" fill="#fff" opacity=".18"/>
+  <rect x="110" y="116" width="126" height="19" rx="3" fill="#e09fcd"/><rect x="227" y="119" width="7" height="13" rx="1" fill="#f7efe2"/><path d="M228 123.5h5M228 127.5h5" stroke="#d9cbb5" stroke-width=".8"/><rect x="124" y="116" width="3" height="19" fill="#fff2c8" opacity=".85"/><rect x="131" y="116" width="1.6" height="19" fill="#fff2c8" opacity=".7"/><rect x="110" y="116" width="117" height="3" fill="#fff" opacity=".18"/>
+  <rect x="102" y="98" width="138" height="18" rx="3" fill="#4f3b92"/><rect x="231" y="101" width="7" height="12" rx="1" fill="#f7efe2"/><path d="M232 105.0h5M232 109.0h5" stroke="#d9cbb5" stroke-width=".8"/><rect x="116" y="98" width="3" height="18" fill="#f3c97a" opacity=".85"/><rect x="123" y="98" width="1.6" height="18" fill="#f3c97a" opacity=".7"/><rect x="102" y="98" width="129" height="3" fill="#fff" opacity=".18"/>
+  <g>
+    <path d="M304 160q20 0 20 14t-20 14" fill="none" stroke="#e2d0f8" stroke-width="6"/>
+    <rect x="256" y="146" width="50" height="52" rx="7" fill="url(#mbMug)"/>
+    <ellipse cx="281" cy="147" rx="25" ry="3.5" fill="#d4bdf1"/>
+    <text x="281" y="168" text-anchor="middle" class="svg-script" font-size="13" fill="#3a1d58">Good</text>
+    <text x="281" y="182" text-anchor="middle" class="svg-script" font-size="13" fill="#3a1d58">Books</text>
+    <path d="M281 194s-4-2.5-4-5a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 2.5-4 5-4 5z" fill="none" stroke="#3a1d58" stroke-width="1.2"/>
+  </g>
+  <g>
+    <circle cx="366" cy="70" r="7" fill="none" stroke="#24160f" stroke-width="3"/>
+    <path d="M344 92h44l-10-14h-24z" fill="#3a2619"/>
+    <rect x="340" y="90" width="52" height="7" rx="2" fill="#24160f"/>
+    <rect x="347" y="97" width="38" height="72" fill="url(#mbFire)"/>
+    <path d="M366 120c7 9 9 18 0 28-9-10-7-19 0-28z" fill="#fffbe8" opacity=".95"/>
+    <rect x="347" y="97" width="38" height="72" fill="none" stroke="#24160f" stroke-width="4"/>
+    <path d="M366 97v72M347 133h38" stroke="#24160f" stroke-width="2.4"/>
+    <rect x="338" y="168" width="56" height="8" rx="2" fill="#24160f"/>
+    <path d="M344 176h44l4 22h-52z" fill="#3a2619"/>
+  </g>
+  <path d="M228 -4 C270 18 330 6 372 16 S430 8 446 2" fill="none" stroke="#4f6b37" stroke-width="2.4"/><path d="M262 10 q-5 30.0 2 60" fill="none" stroke="#4f6b37" stroke-width="1.6"/><use href="#mbLeaf" x="260.6" y="-2.7" width="12.7" height="21.6" fill="#9bbb6e" transform="rotate(58 262.0 10.0)"/><use href="#mbLeaf" x="254.0" y="10.2" width="9.8" height="16.6" fill="#86a85f" transform="rotate(-62 263.9 20.0)"/><use href="#mbLeaf" x="265.4" y="20.0" width="10.0" height="17.0" fill="#5d7d40" transform="rotate(35 265.4 30.0)"/><use href="#mbLeaf" x="256.0" y="30.0" width="10.0" height="16.9" fill="#5d7d40" transform="rotate(-51 266.0 40.0)"/><use href="#mbLeaf" x="265.0" y="38.8" width="11.2" height="19.0" fill="#86a85f" transform="rotate(43 265.6 50.0)"/><use href="#mbLeaf" x="253.1" y="47.4" width="12.6" height="21.5" fill="#5d7d40" transform="rotate(-36 264.4 60.0)"/><use href="#mbLeaf" x="262.1" y="59.2" width="10.8" height="18.4" fill="#9bbb6e" transform="rotate(63 262.6 70.0)"/><path d="M300 10 q8 47.5 -4 95" fill="none" stroke="#4f6b37" stroke-width="1.6"/><use href="#mbLeaf" x="300.2" y="0.4" width="9.6" height="16.3" fill="#6f8f4e" transform="rotate(52 300.0 10.0)"/><use href="#mbLeaf" x="291.1" y="11.1" width="10.8" height="18.3" fill="#86a85f" transform="rotate(-62 301.5 21.9)"/><use href="#mbLeaf" x="303.2" y="24.7" width="9.0" height="15.3" fill="#86a85f" transform="rotate(54 302.7 33.8)"/><use href="#mbLeaf" x="293.8" y="36.1" width="9.6" height="16.3" fill="#6f8f4e" transform="rotate(-40 303.6 45.6)"/><use href="#mbLeaf" x="304.4" y="48.3" width="9.2" height="15.7" fill="#9bbb6e" transform="rotate(52 304.0 57.5)"/><use href="#mbLeaf" x="292.8" y="57.3" width="12.1" height="20.6" fill="#6f8f4e" transform="rotate(-60 303.8 69.4)"/><use href="#mbLeaf" x="303.2" y="71.5" width="9.8" height="16.6" fill="#6f8f4e" transform="rotate(42 303.1 81.2)"/><use href="#mbLeaf" x="292.3" y="83.7" width="9.4" height="16.0" fill="#9bbb6e" transform="rotate(-59 302.0 93.1)"/><use href="#mbLeaf" x="301.0" y="95.9" width="9.1" height="15.5" fill="#6f8f4e" transform="rotate(52 300.6 105.0)"/><path d="M338 10 q6 35.0 -1 70" fill="none" stroke="#4f6b37" stroke-width="1.6"/><use href="#mbLeaf" x="336.6" y="-2.9" width="12.9" height="21.9" fill="#86a85f" transform="rotate(54 338.0 10.0)"/><use href="#mbLeaf" x="329.9" y="11.6" width="10.1" height="17.2" fill="#9bbb6e" transform="rotate(-57 339.9 21.7)"/><use href="#mbLeaf" x="340.0" y="20.6" width="12.8" height="21.7" fill="#5d7d40" transform="rotate(51 341.4 33.3)"/><use href="#mbLeaf" x="331.4" y="33.8" width="11.2" height="19.1" fill="#86a85f" transform="rotate(-64 342.0 45.0)"/><use href="#mbLeaf" x="341.2" y="45.9" width="10.8" height="18.3" fill="#9bbb6e" transform="rotate(61 341.6 56.7)"/><use href="#mbLeaf" x="330.1" y="57.8" width="10.6" height="18.0" fill="#5d7d40" transform="rotate(-38 340.4 68.3)"/><use href="#mbLeaf" x="337.7" y="68.3" width="11.7" height="19.9" fill="#9bbb6e" transform="rotate(37 338.6 80.0)"/><path d="M410 8 q-6 60.0 -3 120" fill="none" stroke="#4f6b37" stroke-width="1.6"/><use href="#mbLeaf" x="409.9" y="-2.2" width="10.2" height="17.4" fill="#6f8f4e" transform="rotate(56 410.0 8.0)"/><use href="#mbLeaf" x="400.0" y="6.8" width="12.1" height="20.6" fill="#5d7d40" transform="rotate(-63 411.1 18.9)"/><use href="#mbLeaf" x="412.1" y="19.8" width="10.0" height="17.0" fill="#86a85f" transform="rotate(39 412.1 29.8)"/><use href="#mbLeaf" x="402.5" y="29.9" width="10.9" height="18.5" fill="#6f8f4e" transform="rotate(-65 412.9 40.7)"/><use href="#mbLeaf" x="412.3" y="39.1" width="12.5" height="21.3" fill="#86a85f" transform="rotate(47 413.5 51.6)"/><use href="#mbLeaf" x="402.7" y="50.2" width="12.3" height="21.0" fill="#86a85f" transform="rotate(-56 413.9 62.5)"/><use href="#mbLeaf" x="413.6" y="62.7" width="10.7" height="18.2" fill="#9bbb6e" transform="rotate(57 414.0 73.5)"/><use href="#mbLeaf" x="403.4" y="73.7" width="10.7" height="18.2" fill="#5d7d40" transform="rotate(-45 413.8 84.4)"/><use href="#mbLeaf" x="413.6" y="85.9" width="9.4" height="15.9" fill="#5d7d40" transform="rotate(45 413.3 95.3)"/><use href="#mbLeaf" x="402.4" y="95.8" width="10.4" height="17.6" fill="#9bbb6e" transform="rotate(-35 412.5 106.2)"/><use href="#mbLeaf" x="410.7" y="105.3" width="11.8" height="20.1" fill="#9bbb6e" transform="rotate(49 411.6 117.1)"/><use href="#mbLeaf" x="400.0" y="116.9" width="11.1" height="18.8" fill="#5d7d40" transform="rotate(-45 410.6 128.0)"/><path d="M432 8 q8 42.5 -5 85" fill="none" stroke="#4f6b37" stroke-width="1.6"/><use href="#mbLeaf" x="430.5" y="-4.9" width="12.9" height="22.0" fill="#86a85f" transform="rotate(38 432.0 8.0)"/><use href="#mbLeaf" x="423.8" y="9.2" width="9.4" height="16.0" fill="#5d7d40" transform="rotate(-63 433.5 18.6)"/><use href="#mbLeaf" x="435.1" y="20.1" width="9.2" height="15.6" fill="#86a85f" transform="rotate(43 434.7 29.2)"/><use href="#mbLeaf" x="424.6" y="27.9" width="12.0" height="20.4" fill="#9bbb6e" transform="rotate(-43 435.6 39.9)"/><use href="#mbLeaf" x="434.7" y="37.9" width="12.6" height="21.5" fill="#5d7d40" transform="rotate(62 436.0 50.5)"/><use href="#mbLeaf" x="426.0" y="51.5" width="9.6" height="16.3" fill="#9bbb6e" transform="rotate(-47 435.8 61.1)"/><use href="#mbLeaf" x="435.0" y="61.4" width="10.3" height="17.5" fill="#5d7d40" transform="rotate(57 435.1 71.8)"/><use href="#mbLeaf" x="422.9" y="70.2" width="12.2" height="20.7" fill="#86a85f" transform="rotate(-36 434.0 82.4)"/><use href="#mbLeaf" x="431.3" y="80.4" width="12.6" height="21.4" fill="#5d7d40" transform="rotate(48 432.6 93.0)"/><use href="#mbLeaf" x="222.5" y="4.4" width="10.9" height="18.5" fill="#86a85f" transform="rotate(-49 228 8.0)"/><use href="#mbLeaf" x="244.4" y="10.0" width="9.2" height="15.6" fill="#6f8f4e" transform="rotate(46 249 13.048825908847379)"/><use href="#mbLeaf" x="259.0" y="10.1" width="10.0" height="17.0" fill="#5d7d40" transform="rotate(36 264 13.45578456095409)"/><use href="#mbLeaf" x="280.6" y="5.2" width="10.9" height="18.5" fill="#6f8f4e" transform="rotate(64 286 8.846720048359202)"/><use href="#mbLeaf" x="297.1" y="-0.5" width="11.8" height="20.1" fill="#6f8f4e" transform="rotate(-3 303 3.4591850281524312)"/><use href="#mbLeaf" x="313.2" y="-0.9" width="9.5" height="16.2" fill="#86a85f" transform="rotate(8 318 2.2464543520211695)"/><use href="#mbLeaf" x="338.4" y="2.6" width="11.3" height="19.2" fill="#86a85f" transform="rotate(44 344 6.323507010806445)"/><use href="#mbLeaf" x="356.5" y="8.3" width="11.0" height="18.7" fill="#86a85f" transform="rotate(18 362 11.941919592312734)"/><use href="#mbLeaf" x="366.0" y="9.9" width="12.0" height="20.4" fill="#6f8f4e" transform="rotate(-67 372 13.93614947974029)"/><use href="#mbLeaf" x="384.4" y="6.7" width="11.2" height="19.0" fill="#5d7d40" transform="rotate(-22 390 10.47271091145054)"/><use href="#mbLeaf" x="410.8" y="1.3" width="10.4" height="17.7" fill="#86a85f" transform="rotate(-43 416 4.735873334663781)"/><use href="#mbLeaf" x="426.5" y="-1.7" width="11.0" height="18.6" fill="#5d7d40" transform="rotate(30 432 2.0000587606957794)"/>
+  <g fill="#f8d9ff" opacity=".85">
+    <path d="M216 40q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8z"/><path d="M60 20q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5z"/>
+  </g>
+</svg>
+      <div class="mast-quote">“Um livro é um sonho<br>que você segura nas mãos.”
+        <svg class="quote-swash" viewBox="0 0 160 30" aria-hidden="true"><path d="M4 22c40-6 80-8 120-6-20-2-30 2-34 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="quote-heart"><use href="#i-heart"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Resumo da biblioteca">
+    <div class="stat stat-read" data-go="read">
+      <svg class="stat-ic"><use href="#i-book"/></svg>
+      <div><b id="stRead">0</b><span>Livros Lidos</span></div>
+      <span class="stat-badge"><svg><use href="#i-check"/></svg></span>
+    </div>
+    <div class="stat stat-unread" data-go="unread">
+      <svg class="stat-ic"><use href="#i-book"/></svg>
+      <div><b id="stUnread">0</b><span>Livros Não Lidos</span></div>
+      <span class="stat-badge"><svg><use href="#i-clock"/></svg></span>
+    </div>
+    <div class="stat stat-journey" data-go="reading">
+      <svg class="stat-ic"><use href="#i-star"/></svg>
+      <div><em id="stJourneyT">Sua jornada literária</em><span id="stJourneyS">começa agora!</span></div>
+      <span class="stat-badge"><svg><use href="#i-heart"/></svg></span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="main-col">
+      <nav id="catBar" class="catbar" aria-label="Categorias"></nav>
+      <section id="continue" class="continue hidden"></section>
+      <main id="grid" class="grid"></main>
+      <div id="empty" class="empty hidden">
+        <svg class="empty-art" viewBox="0 0 400 170" aria-hidden="true">
+  <g stroke="#7d3fc0" stroke-width="4" stroke-linecap="round"><path d="M24 70l22 10M18 100h24M26 128l20-10M376 70l-22 10M382 100h-24M374 128l-20-10"/></g>
+  <ellipse cx="200" cy="152" rx="150" ry="11" fill="#e7daf8"/>
+  <g>
+    <rect x="80" y="118" width="160" height="28" rx="4" fill="#3e57a6"/><rect x="226" y="122" width="11" height="20" fill="#f6efe2"/><rect x="96" y="118" width="4" height="28" fill="#f3c97a"/>
+    <rect x="92" y="92" width="146" height="26" rx="4" fill="#9b4fb7"/><rect x="224" y="96" width="11" height="18" fill="#f6efe2"/><rect x="108" y="92" width="4" height="26" fill="#f3c97a"/>
+    <rect x="74" y="68" width="152" height="24" rx="4" fill="#4c3d99"/><rect x="212" y="72" width="11" height="16" fill="#f6efe2"/><rect x="90" y="68" width="4" height="24" fill="#f3c97a"/>
+    <g transform="rotate(-5 160 56)"><rect x="98" y="44" width="128" height="23" rx="4" fill="#5f78c8"/><rect x="212" y="48" width="11" height="15" fill="#f6efe2"/><rect x="114" y="44" width="4" height="23" fill="#f3c97a"/></g>
+  </g>
+  <g>
+    <path d="M236 146l12-44c26-8 46-2 60 12 14-14 36-18 62-10l-6 46c-22-6-40-2-56 10-16-12-40-16-72-14z" fill="#8a4fc4"/>
+    <path d="M246 138l10-38c22-5 40 0 52 14v34c-14-10-36-14-62-10z" fill="#fffaff"/>
+    <path d="M308 114c12-12 30-16 54-10l-5 40c-20-4-36 0-49 10z" fill="#f4eaff"/>
+    <g fill="none" stroke="#cdb2ef" stroke-width="2" stroke-linecap="round"><path d="M260 110c14-3 26-1 36 6M258 120c14-3 26-1 36 6M256 130c14-3 26-1 36 6M318 116c10-7 22-9 34-7M317 126c10-7 22-9 34-7M316 136c10-7 22-9 34-7"/></g>
+  </g>
+  <g fill="none" stroke="#7d3fc0" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M128 30s-10-6-10-13a5.5 5.5 0 0 1 10-3.2 5.5 5.5 0 0 1 10 3.2c0 7-10 13-10 13z" transform="rotate(-14 128 20)"/>
+    <path d="M330 52s-8-5-8-10.5a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 5.5-8 10.5-8 10.5z" transform="rotate(12 330 44)"/>
+  </g>
+  <g fill="#f4b545"><path d="M266 6q0 12 12 12-12 0-12 12 0-12-12-12 12 0 12-12z"/><path d="M70 58q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8z"/></g>
+  <g fill="#d9c2f4"><circle cx="300" cy="22" r="3"/><circle cx="160" cy="16" r="2.5"/><circle cx="62" cy="96" r="2.5"/><circle cx="352" cy="30" r="2"/></g>
+</svg>
+        <h3 id="emptyTitle">Sua biblioteca ainda está vazia!</h3>
+        <p id="emptyText">Que tal adicionar seus primeiros livros?</p>
+        <button id="emptyAdd" class="primary"><svg class="ic"><use href="#i-plus"/></svg> Adicionar Livros</button>
+      </div>
+    </div>
+    <aside class="side-col">
+      <div class="goal-card" id="goalCard" title="Toque para mudar sua meta">
+        <h3><svg class="ic"><use href="#i-spark"/></svg> Minhas Metas</h3>
+        <div class="goal-body">
+          <svg class="goal-ic"><use href="#i-target"/></svg>
+          <div class="goal-info">
+            <span id="goalLabel">Ler mais livros!</span>
+            <div class="bar"><i id="goalBar" style="width:0%"></i></div>
+          </div>
+          <b id="goalCount">0 / 12</b>
+        </div>
+      </div>
+      <div class="quote-card">
+        <p>“Boas histórias<br>transformam vidas.”</p>
+        <svg class="quote-heart"><use href="#i-heart"/></svg>
+        <svg class="quote-art" viewBox="0 0 240 104" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 70c40-18 80-22 120-10s80 6 120-14v58H0z" fill="#d6c0f2"/>
+  <g fill="#ab88dd">
+    <rect x="196" y="30" width="12" height="50"/><path d="M194 30l8-18 8 18z"/>
+    <rect x="212" y="44" width="10" height="36"/><path d="M210 44l7-14 7 14z"/>
+    <rect x="184" y="50" width="10" height="30"/><path d="M182 50l7-12 7 12z"/>
+    <rect x="200" y="40" width="3" height="5" fill="#f4eaff"/>
+  </g>
+  <path d="M0 86c50-14 110-12 160 0s60 4 80-4v22H0z" fill="#b997e6"/>
+  <g fill="#8c62c8">
+    <path d="M14 104c-2-20 4-34 10-42-1 14-3 28-4 42z"/><path d="M22 104c4-18 12-28 22-32-8 10-12 20-14 32z"/>
+    <path d="M8 104c-6-12-6-22-2-30 3 10 6 20 8 30z"/><ellipse cx="36" cy="78" rx="4" ry="9" transform="rotate(30 36 78)"/>
+    <ellipse cx="6" cy="66" rx="3.5" ry="8" transform="rotate(-25 6 66)"/>
+  </g>
+  <g>
+    <rect x="136" y="90" width="52" height="8" rx="2" fill="#6d48a8"/><rect x="140" y="82" width="46" height="8" rx="2" fill="#9a67cf"/>
+    <path d="M162 82c-8 0-12-8-10-18 1-6 4-10 8-12l-2-8 6 5c2-.5 4-.5 6 0l6-5-2 8c4 2 6 6 6 11 1 9-4 19-12 19z" fill="#2a1944"/>
+    <path d="M176 78c10 2 16-2 16-10" fill="none" stroke="#2a1944" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="160" cy="55" r="1.2" fill="#ffe08a"/><circle cx="168" cy="55" r="1.2" fill="#ffe08a"/>
+  </g>
+  <g fill="#fff"><path d="M120 18q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5z"/><path d="M226 10q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4z"/><circle cx="60" cy="30" r="1.5"/></g>
+</svg>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="library-footer">
+    <svg class="footer-wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v14c-120 18-260 24-420 10S460 0 300 16 80 30 0 18z"/></svg>
+    <svg class="footer-book" viewBox="0 0 160 90" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 84 18 20q30-8 62 10 32-18 62-10l10 64q-34-10-72 6-38-16-72-6z"/><path d="M80 30v60"/>
+      <path d="M24 28q26-6 50 8M22 40q26-6 50 8M20 52q26-6 50 8M86 36q24-14 50-8M88 48q24-14 50-8M90 60q24-14 50-8"/>
+      <path d="M40 24q20-22 40-4 20-18 40 4" opacity=".6"/></g></svg>
+    <span class="footer-spark"><svg><use href="#i-spark"/></svg><svg class="sm"><use href="#i-spark"/></svg></span>
+    <span class="footer-line"></span>
+    <span class="footer-text">LER É VIAJAR SEM SAIR DO LUGAR</span>
+    <span class="footer-line"></span>
+    <span class="footer-spark"><svg><use href="#i-spark"/></svg></span>
+    <svg class="footer-plane" viewBox="0 0 180 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 40c20 14 44 14 54-2 6-10-4-20-12-12-8 8 4 26 22 26 30 0 50-20 78-32" stroke-dasharray="4 5"/>
+      <path d="M38 22s-9-5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 11-9 11z"/>
+      <path d="m138 8 38-6-22 34-6-14zM148 22l28-20M148 22l-2 14 8-6"/></g></svg>
+  </footer>
+</div>
+
+<!-- ============ LEITOR ============ -->
+<div id="reader" class="hidden">
+  <header class="rbar">
+    <button id="rBack" title="Voltar à biblioteca">← Biblioteca</button>
+    <div class="rtitle" id="rTitle"></div>
+    <div class="rtools">
+      <span class="pdf-only">
+        <button id="zOut" title="Diminuir zoom">−</button>
+        <button id="zFit" title="Ajustar à largura">↔</button>
+        <button id="zPage" title="Página inteira">⤢</button>
+        <button id="zIn" title="Aumentar zoom">+</button>
+      </span>
+      <span class="epub-only">
+        <button id="fOut" title="Letra menor">A−</button>
+        <button id="fIn" title="Letra maior">A+</button>
+      </span>
+      <select id="rTheme" title="Tema de leitura">
+        <option value="claro">☀ Claro</option>
+        <option value="sepia">☕ Sépia</option>
+        <option value="escuro">🌙 Escuro</option>
+      </select>
+      <select id="rStatus" title="Situação do livro">
+        <option value="unread">Não lido</option>
+        <option value="reading">Lendo</option>
+        <option value="read">Lido ✓</option>
+        <option value="abandoned">Abandonado ✋</option>
+      </select>
+      <button id="rPanelBtn" title="Marcações e sumário">🖍 Marcações</button>
+    </div>
+  </header>
+
+  <div class="rbody">
+    <button class="nav prev" id="rPrev" title="Anterior (←)">‹</button>
+    <div id="viewer"></div>
+    <button class="nav next" id="rNext" title="Próxima (→)">›</button>
+
+    <aside id="panel" class="panel hidden">
+      <div class="ptabs">
+        <button data-ptab="hl" class="active">Marcações</button>
+        <button data-ptab="toc">Sumário</button>
+      </div>
+      <div id="pHl" class="pcontent"></div>
+      <div id="pToc" class="pcontent hidden"></div>
+    </aside>
+  </div>
+
+  <footer class="rfoot">
+    <span id="rPos"></span>
+    <input type="range" id="rSlider" min="0" max="100" value="0">
+    <span id="rPct"></span>
+  </footer>
+</div>
+
+<!-- Barra que aparece ao selecionar texto -->
+<div id="selbar" class="selbar hidden">
+  <div class="seg">
+    <button data-style="highlight" class="active" title="Marca-texto">🖍 Grifar</button>
+    <button data-style="underline" title="Sublinhar">U̲ Sublinhar</button>
+  </div>
+  <div class="colors" id="selColors"></div>
+  <button id="selNote" title="Grifar e escrever uma anotação">📝 Nota</button>
+  <button id="selCopy" title="Copiar texto">⧉</button>
+</div>
+
+<div id="modal" class="modal hidden"><div class="mbox" id="mbox"></div></div>
+<div id="drop" class="drop hidden"><div>Solte os PDFs/EPUBs aqui para adicionar</div></div>
+<div id="toasts"></div>
+<input type="file" id="fileInput" accept=".pdf,.epub,application/pdf,application/epub+zip" multiple hidden>
+
+<script src="lib/pdf.min.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/epub.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

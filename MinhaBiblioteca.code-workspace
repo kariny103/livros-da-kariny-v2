@@ -1,0 +1,15 @@
+{
+  "folders": [
+    { "name": "📚 Livros da Kariny", "path": "." }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true
+    },
+    "search.exclude": {
+      "web/lib/**": true,
+      "acervo/**": true
+    },
+    "files.encoding": "utf8"
+  }
+}

@@ -1,0 +1,33 @@
+# Publica a pasta app-celular no GitHub Pages sempre que algo é enviado para a branch main.
+# Endereço do app: https://kariny103.github.io/livros-da-kariny-v2/
+name: Publicar app do celular
+
+on:
+  push:
+    branches: [main]
+    paths: ['app-celular/**', '.github/workflows/publicar-app-celular.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app-celular
+      - id: deploy
+        uses: actions/deploy-pages@v4

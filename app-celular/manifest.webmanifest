@@ -1,0 +1,19 @@
+{
+  "name": "Livros da Kariny 2",
+  "short_name": "Livros da Kariny 2",
+  "description": "Sua biblioteca pessoal de livros PDF e EPUB: organize, leia, grife e anote.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f1ff",
+  "theme_color": "#2b1149",
+  "categories": ["books", "education"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
